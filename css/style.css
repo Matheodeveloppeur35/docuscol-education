@@ -1,0 +1,112 @@
+:root {
+  color-scheme: light;
+  --fond: #f3f6fa;
+  --surface: #ffffff;
+  --texte: #142b49;
+  --texte-secondaire: #475569;
+  --bordure: #dbeafe;
+  --lien: #1d4ed8;
+  --marine: #142b49;
+  --bleu: #2563eb;
+  --dore: #d4a843;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+body > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 2rem;
+  padding: 1rem clamp(1rem, 5vw, 4rem);
+  background: var(--marine);
+  color: #fff;
+  border-bottom: 3px solid var(--dore);
+}
+
+a { color: var(--lien); text-underline-offset: .2em; }
+header a { color: inherit; }
+header > a { font-size: 1.2rem; text-decoration: none; }
+header a:hover { text-decoration: underline; }
+
+a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+  border-radius: .2rem;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+nav a { display: inline-block; padding: .3rem 0; }
+
+main {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  width: min(72rem, calc(100% - 2rem));
+  margin: clamp(1rem, 4vw, 3rem) auto;
+}
+
+main section {
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--bordure);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+
+main section:first-child {
+  grid-column: 1 / -1;
+  padding: clamp(1.5rem, 5vw, 4rem);
+  border: 0;
+  background: linear-gradient(125deg, var(--marine), var(--bleu));
+  color: #fff;
+}
+
+h1, h2 { margin: 0 0 .75rem; line-height: 1.2; }
+h1 { max-width: 22ch; font-size: clamp(2rem, 5vw, 3.75rem); }
+h2 { font-size: clamp(1.2rem, 2.5vw, 1.5rem); }
+p { max-width: 65ch; margin: 0 0 .75rem; }
+p:last-child { margin-bottom: 0; }
+main section:not(:first-child) p { color: var(--texte-secondaire); }
+
+footer {
+  padding: 1.25rem 1rem;
+  border-top: 1px solid var(--bordure);
+  color: var(--texte-secondaire);
+  text-align: center;
+}
+
+footer p { margin-inline: auto; }
+
+@media (max-width: 42rem) {
+  main { grid-template-columns: 1fr; }
+  header nav { width: 100%; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --fond: #0b1524;
+    --surface: #142238;
+    --texte: #f3f6fa;
+    --texte-secondaire: #cbd5e1;
+    --bordure: #334865;
+    --lien: #bfdbfe;
+  }
+}
