@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Administration du catalogue | DocuScol Éducation</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>
+    <a href="../index.html"><strong>DocuScol Éducation</strong></a>
+    <nav aria-label="Navigation principale">
+      <a href="../documents.html">Bibliothèque</a>
+    </nav>
+  </header>
+
+  <main>
+    <section aria-labelledby="titre">
+      <h1 id="titre">Administration du catalogue</h1>
+      <p id="statut" role="status">Vérification de la connexion DocuScol…</p>
+      <p><a href="../connexion.html">Ouvrir la page de connexion DocuScol</a></p>
+      <noscript><p>Active JavaScript pour afficher ton état de connexion.</p></noscript>
+    </section>
+
+    <section aria-labelledby="titre-gestion">
+      <h2 id="titre-gestion">Gérer les fiches du catalogue</h2>
+      <p>Pour ajouter, modifier ou archiver une fiche, ouvre la table
+        <code>documents</code> dans Supabase. L’accès nécessite un compte
+        autorisé sur le projet Supabase.</p>
+      <p><a href="https://supabase.com/dashboard/project/lftviqzjmelaoscwixdj/editor/17673?schema=public">Ouvrir la table dans Supabase</a></p>
+      <p>Les changements ne modifient pas encore la bibliothèque publique.</p>
+    </section>
+  </main>
+
+  <script type="module">
+    const statut = document.querySelector("#statut");
+
+    try {
+      const { supabase } = await import("../js/supabase.js");
+      const { data, error } = await supabase.auth.getSession();
+      if (error) throw error;
+
+      statut.textContent = data.session
+        ? "Tu es connecté à DocuScol. Cela ne te donne pas de droits d’administration."
+        : "Tu n’es pas connecté à DocuScol.";
+    } catch {
+      statut.textContent = "Impossible de vérifier la connexion DocuScol.";
+    }
+  </script>
+</body>
+</html>
