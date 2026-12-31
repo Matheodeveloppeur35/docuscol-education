@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Préparer une fiche | DocuScol Éducation</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>
+    <a href="../index.html"><strong>DocuScol Éducation</strong></a>
+    <nav aria-label="Navigation principale">
+      <a href="./index.html">Retour à l’administration</a>
+    </nav>
+  </header>
+
+  <main>
+    <section aria-labelledby="titre-page">
+      <h1 id="titre-page">Préparer une fiche de catalogue</h1>
+      <p>Le formulaire télécharge un brouillon sur ton appareil.
+        Il n’envoie rien à Supabase. N’y saisis pas de données personnelles.</p>
+
+      <form id="fiche">
+        <fieldset id="champs" disabled>
+          <legend>Informations du modèle</legend>
+
+          <p>
+            <label for="titre">Titre</label><br>
+            <input id="titre" name="titre" required maxlength="160">
+          </p>
+
+          <p>
+            <label for="description">Description</label><br>
+            <textarea id="description" name="description"
+                      rows="5" cols="32" maxlength="1500" required></textarea>
+          </p>
+
+          <p>
+            <label for="fichier">Modèle existant</label><br>
+            <select id="fichier" name="fichier" required>
+              <option value="">Choisir un fichier</option>
+              <option value="observation">Fiche d’observation pédagogique (TXT)</option>
+              <option value="reunion">Ordre du jour de réunion (TXT)</option>
+            </select>
+          </p>
+
+          <button type="submit">Télécharger le brouillon (JSON)</button>
+        </fieldset>
+      </form>
+
+      <p id="statut" role="status"></p>
+      <noscript><p>Active JavaScript pour exporter la fiche.</p></noscript>
+    </section>
+  </main>
+
+  <footer><p>DocuScol Éducation — Projet indépendant.</p></footer>
+
+  <script>
+    const modeles = {
+      observation: {
+        categorie_slug: "accompagnement-enseignants",
+        fichier: "assets/modeles/fiche-observation-pedagogique.txt"
+      },
+      reunion: {
+        categorie_slug: "conseils-instances",
+        fichier: "assets/modeles/ordre-du-jour-reunion.txt"
+      }
+    };
+
+    const formulaire = document.getElementById("fiche");
+    const statut = document.getElementById("statut");
+
+    formulaire.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const saisie = new FormData(formulaire);
+      const titre = saisie.get("titre").trim();
+      const description = saisie.get("description").trim();
+      const modele = modeles[saisie.get("fichier")];
+
+      if (!titre || !description || !modele) {
+        statut.textContent = "Renseigne le titre, la description et le modèle.";
+        return;
+      }
+
+      const brouillon = {
+        titre,
+        description,
+        ...modele,
+        format: "TXT",
+        statut: "brouillon"
+      };
+
+      const fichier = new Blob(
+        [JSON.stringify(brouillon, null, 2) + "\n"],
+        { type: "application/json" }
+      );
+      const url = URL.createObjectURL(fichier);
+      const lien = document.createElement("a");
+      lien.href = url;
+      lien.download = "docuscol-brouillon.json";
+      document.body.append(lien);
+      lien.click();
+      lien.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+      statut.textContent = "Téléchargement lancé. La fiche n’a pas été publiée.";
+    });
+
+    document.getElementById("champs").disabled = false;
+  </script>
+</body>
+</html>
