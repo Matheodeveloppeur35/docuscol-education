@@ -110,3 +110,11 @@ footer p { margin-inline: auto; }
     --lien: #bfdbfe;
   }
 }
+#catalogue.vue-liste { grid-template-columns: minmax(0, 1fr); }
+
+#catalogue input,
+#catalogue select {
+  max-width: 100%;
+  padding: .4rem;
+  font: inherit;
+}
