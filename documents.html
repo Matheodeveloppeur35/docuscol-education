@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bibliothèque | DocuScol Éducation</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header>
+    <a href="./index.html"><strong>DocuScol Éducation</strong></a>
+    <nav aria-label="Navigation principale">
+      <a href="./index.html">Accueil</a> ·
+      <a href="./documents.html" aria-current="page">Bibliothèque</a>
+    </nav>
+  </header>
+
+  <main id="catalogue">
+    <section aria-labelledby="titre">
+      <h1 id="titre">Bibliothèque documentaire</h1>
+      <p>Consulte et télécharge des modèles scolaires à personnaliser.</p>
+
+      <p>
+        <label for="recherche">Rechercher un document</label><br>
+        <input id="recherche" type="search" placeholder="Ex. observation">
+      </p>
+      <p>
+        <label for="categorie">Catégorie</label><br>
+        <select id="categorie">
+          <option value="">Toutes les catégories disponibles</option>
+          <option value="enseignants">Évaluation et accompagnement des enseignants</option>
+          <option value="instances">Conseils et instances scolaires</option>
+        </select>
+      </p>
+      <p>
+        <label for="affichage">Affichage</label>
+        <select id="affichage">
+          <option value="grille">Grille</option>
+          <option value="liste">Liste</option>
+        </select>
+      </p>
+      <p id="resultats" role="status"></p>
+    </section>
+
+    <section data-categorie="enseignants" aria-labelledby="doc-observation">
+      <h2 id="doc-observation">Fiche d’observation pédagogique</h2>
+      <p>Évaluation et accompagnement des enseignants · TXT</p>
+      <p>Un modèle interne pour noter des faits observés en classe et définir une piste de travail. Il ne remplace pas une évaluation statutaire.</p>
+      <p>
+        <a href="./assets/modeles/fiche-observation-pedagogique.txt">Consulter la fiche</a> ·
+        <a href="./assets/modeles/fiche-observation-pedagogique.txt" download>Télécharger la fiche (TXT)</a>
+      </p>
+    </section>
+
+    <section data-categorie="instances" aria-labelledby="doc-reunion">
+      <h2 id="doc-reunion">Ordre du jour de réunion</h2>
+      <p>Conseils et instances scolaires · TXT</p>
+      <p>Un modèle pour préparer les sujets à traiter, les décisions attendues et les prochaines actions.</p>
+      <p>
+        <a href="./assets/modeles/ordre-du-jour-reunion.txt">Consulter l’ordre du jour</a> ·
+        <a href="./assets/modeles/ordre-du-jour-reunion.txt" download>Télécharger l’ordre du jour (TXT)</a>
+      </p>
+    </section>
+  </main>
+
+  <footer><p>DocuScol Éducation — Projet indépendant.</p></footer>
+  <script src="./js/documents.js" defer></script>
+</body>
+</html>
